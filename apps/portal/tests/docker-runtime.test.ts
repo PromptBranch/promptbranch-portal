@@ -7,7 +7,7 @@ const portalRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const repositoryRoot = resolve(portalRoot, "../..");
 
 describe("production container runtime contract", () => {
-  it("uses a Node 26 image with the CVE-2026-111497 fix in both stages", () => {
+  it("uses a Node 26 image with the CVE-2026-143945 fix in both stages", () => {
     const dockerfile = readFileSync(resolve(portalRoot, "Dockerfile"), "utf8");
     const stages = [...dockerfile.matchAll(/^FROM node:(26\.(\d+)\.(\d+)-alpine3\.24) AS (deps|runner)$/gm)];
 
@@ -15,7 +15,7 @@ describe("production container runtime contract", () => {
     for (const stage of stages) {
       const minor = Number(stage[2]);
       const patch = Number(stage[3]);
-      expect(minor > 12 || (minor === 12 && patch >= 1)).toBe(true);
+      expect(minor > 15 || (minor === 15 && patch >= 1)).toBe(true);
     }
   });
 
